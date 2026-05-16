@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Detection Tool | Multi-Modal Analyzer</title>
+    <meta name="description" content="Detect AI-generated text, images, audio, and video with production-ready accuracy.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.373.0/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>AI Detector</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-type="text" id="nav-text"><i data-lucide="file-text"></i> Text Detection</button>
+                <button class="nav-btn" data-type="image" id="nav-image"><i data-lucide="image"></i> Image Detection</button>
+                <button class="nav-btn" data-type="audio" id="nav-audio"><i data-lucide="mic"></i> Audio Detection</button>
+                <button class="nav-btn" data-type="video" id="nav-video"><i data-lucide="video"></i> Video Detection</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Built for production</p>
+                <span class="version">v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-info">
+                    <h2 id="section-title">Text AI Detection</h2>
+                    <p id="section-desc">Analyze documents, articles, and snippets for AI-generated patterns.</p>
+                </div>
+            </header>
+
+            <section class="dropzone-section">
+                <!-- Text Input Area -->
+                <div id="text-input-container" class="input-container active">
+                    <textarea id="text-to-detect" placeholder="Paste your text here (min 20 words)..."></textarea>
+                    <button class="primary-btn" id="analyze-text-btn">Analyze Content</button>
+                </div>
+
+                <!-- File Upload Area (Image/Audio/Video) -->
+                <div id="file-upload-container" class="input-container">
+                    <div class="dropzone" id="dropzone">
+                        <i data-lucide="upload-cloud" class="upload-icon"></i>
+                        <h3>Drag & Drop or Click to Upload</h3>
+                        <p id="file-type-hint">Supported formats: JPG, PNG</p>
+                        <input type="file" id="file-input" hidden>
+                    </div>
+                    <button class="primary-btn" id="analyze-file-btn" disabled>Analyze File</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-area" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="status-indicator" id="status-indicator"></div>
+                        <h3 id="result-label">Result: Human Created</h3>
+                    </div>
+                    
+                    <div class="confidence-container">
+                        <div class="confidence-info">
+                            <span>Confidence Score</span>
+                            <span id="confidence-val">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h4>Analysis Summary</h4>
+                        <p id="explanation-text">Linguistic variations and rhythmic structures align with human-written content.</p>
+                    </div>
+
+                    <div class="chart-container" style="position: relative; height:300px; width:100%; margin-top: 20px; display: none;" id="chart-container">
+                        <canvas id="analysis-chart"></canvas>
+                    </div>
+
+                    <div class="sentence-analysis-box" id="sentence-analysis-box" style="display: none; margin-top: 20px;">
+                        <h4>Sentence-by-Sentence Breakdown</h4>
+                        <div id="sentence-breakdown" style="line-height: 1.8; font-size: 0.95rem;"></div>
+                    </div>
+
+                    <div class="model-info">
+                        <span>Model: <code id="model-name">roberta-base-openai-detector</code></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loader-container" id="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing content with neural networks...</p>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
